@@ -1,15 +1,17 @@
-# MotoMaintainer
-Motorcycle Maintenance Webapp
+# Motorcycle Maintenance Tracker
 
-Flask + PostgreSQL backend. The front end is not built yet.
+Flask + PostgreSQL web app with an HTML, CSS and JavaScript front end.
 
 ```
 moto_tracker/
   apps/app.py           Flask server (all endpoints)
   databases/schema.sql  Tables, seed data, limited database role
+  templates/index.html  Page layout
+  static/               script.js and style.css
   requirements.txt      Python packages
   .env.example          Template for your .env file
   API.md                Endpoint reference
+  AI_USAGE.md           Specs and prompts used with AI
 ```
 
 ## Setup
@@ -50,26 +52,13 @@ cp .env.example .env
 Windows:      .venv\Scripts\python apps\app.py
 macOS/Linux:  .venv/bin/python apps/app.py
 ```
-The server runs at http://127.0.0.1:5000. Opening it shows "Maintenance tracker API is running."
+Open http://127.0.0.1:5000 in a browser and sign in with a demo account or create one.
 
-## Try it without a front end
-Leave the server running and open a second terminal.
-
-Windows (PowerShell):
-```powershell
-$base = "http://127.0.0.1:5000"
-$body = @{ username = "alex"; password = "RideSafe!2026" } | ConvertTo-Json
-Invoke-RestMethod "$base/api/login" -Method Post -ContentType "application/json" -Body $body -SessionVariable s
-Invoke-RestMethod "$base/api/bikes" -WebSession $s
-Invoke-RestMethod "$base/api/bikes/1/export" -WebSession $s
-```
-macOS / Linux:
-```bash
-curl -c cookies.txt -H "Content-Type: application/json" \
-  -d '{"username":"alex","password":"RideSafe!2026"}' http://127.0.0.1:5000/api/login
-curl -b cookies.txt http://127.0.0.1:5000/api/bikes
-curl -b cookies.txt http://127.0.0.1:5000/api/bikes/1/export
-```
+## Using the app
+- **Garage:** add a bike, or open one.
+- **Bike page:** add, edit and delete service logs, see when each task was last done, edit or delete the bike, and export the history as a `.txt` file.
+- **Adding a log:** pick one or more tasks from the list. Choose "Other" to create your own.
+- **My tasks** (top bar): rename or delete the tasks you created.
 
 ## Demo accounts
 | Username | Password |
